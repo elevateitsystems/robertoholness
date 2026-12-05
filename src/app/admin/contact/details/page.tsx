@@ -16,7 +16,7 @@ export default function AdminContactDetailsPage() {
   const [contactData, setContactData] = useState<any>({
     phone: "505-990-0099",
     email: "info@simplydiegos.com",
-    address: "Simply Diego's, Albuquerque, NM",
+    address: "3301 Menaul Blvd NE Suite 10 Albuquerque NM 87107",
     hours: "Mon - Fri: 9:00 AM - 7:00 PM | Sat: 9:00 AM - 6:00 PM | Sun: 10:00 AM - 6:00 PM"
   });
 

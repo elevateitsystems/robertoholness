@@ -206,7 +206,7 @@ export const servicesData: Record<string, Service> = {
         {
           icon: "clock",
           title: "Same-Day Delivery",
-          description: "Same day delivery available, please place your order by 1030am.*"
+          description: "Same day delivery available, please place your order by 10:30 AM.*"
         }
       ],
       listingFeatures: [
@@ -218,7 +218,7 @@ export const servicesData: Record<string, Service> = {
       steps: [
         { icon: "package", title: '1. Order Online', text: 'Select "Local Delivery" at checkout.' },
         { icon: "dollar-sign", title: '2. Free over $49', text: 'Free over $49' },
-        { icon: "check-circle-2", title: '3. Same-Day Delivery', text: 'Same day delivery available, please place your order by 1030am.* * Some restrictions apply. We deliver to Far West Side, Corrales and Rio Rancho every Tuesday and Friday!' }
+        { icon: "check-circle-2", title: '3. Same-Day Delivery', text: 'Same day delivery available, please place your order by 10:30 AM.* * Some restrictions apply. We deliver to Far West Side, Corrales and Rio Rancho every Tuesday and Friday!' }
       ]
     }
   },
