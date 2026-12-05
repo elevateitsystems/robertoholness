@@ -10,7 +10,7 @@ const SHOP_URL = "https://shop.simplydiegos.com/products/list/";
 
 const deliveryDetails = [
   "Free over $49",
-  "Same day delivery available, please place your order by 1030am.*",
+  "Same day delivery available, please place your order by 10:30 AM.*",
   "* Some restrictions apply.",
   "We deliver to Far West Side, Corrales and Rio Rancho every Tuesday and Friday!",
 ];

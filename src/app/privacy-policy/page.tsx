@@ -90,7 +90,7 @@ const sections = [
     content: [
       "For privacy questions or requests, contact:",
       "Simply Diego’s",
-      "3301 Menaul Blvd NE, Suite 10, Albuquerque, NM 87107",
+      "3301 Menaul Blvd NE Suite 10 Albuquerque NM 87107",
       "Email: info@simplydiegos.com",
       "Phone: 505-990-0099",
       "Website: www.simplydiegos.com",

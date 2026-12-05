@@ -13,7 +13,7 @@ const HOME_FOOTER_DESCRIPTION =
   "Albuquerque's premier natural pet food market. We focus on providing the best nutrition and care for your furry family members since 2016.";
 
 const HOME_FOOTER_LOCATION =
-  "3301 Menaul Blvd NE, Suite 10, Albuquerque, NM 87107";
+  "3301 Menaul Blvd NE Suite 10 Albuquerque NM 87107";
 
 const homeQuickLinks = [
   { label: "Services", href: "/services" },
@@ -130,7 +130,7 @@ export function Footer() {
   const [footerData, setFooterData] = useState<any>({
     description:
       "Albuquerque's premier natural pet food market. We focus on providing the best nutrition and care for your furry family members since 2016.",
-    location: "3301 Menaul Blvd NE, Suite 10, Albuquerque, NM 87107",
+    location: "3301 Menaul Blvd NE Suite 10 Albuquerque NM 87107",
     phoneNumber: "505-990-0099",
     email: "info@simplydiegos.com",
   });
@@ -286,7 +286,7 @@ export function Footer() {
                 <div className="w-10 h-10 rounded-[5px] bg-white/10 text-white flex items-center justify-center shrink-0">
                   <MailIcon />
                 </div>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@simplydiegos.com" target="_blank" rel="noopener noreferrer" className="hover:underline">info@simplydiegos.com</a>
+                <a href="mailto:info@simplydiegos.com" className="hover:underline">info@simplydiegos.com</a>
               </li>
             </ul>
           </div>
@@ -334,8 +334,7 @@ export function Footer() {
 
         <div className="mt-20 border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-white/50">
           <p>
-            © {new Date().getFullYear()} Simply Diego&apos;s. Locally owned &
-            operated.
+            © 2026 Simply Diego&apos;s. All rights reserved.
           </p>
           <div className="flex gap-8">
             <Link
