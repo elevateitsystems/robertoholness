@@ -16,7 +16,7 @@ export default function AdminFooterPage() {
   // Database States
   const [footerData, setFooterData] = useState<any>({
     description: "Albuquerque's premier natural pet food market. We focus on providing the best nutrition and care for your furry family members since 2016.",
-    location: "7321 San Antonio Dr NE, Albuquerque, NM 87109",
+    location: "3301 Menaul Blvd NE Suite 10 Albuquerque NM 87107",
     phoneNumber: "505-990-0099",
     email: "info@simplydlegos.com"
   });
@@ -153,7 +153,7 @@ export default function AdminFooterPage() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/10 text-center text-xs text-white/40">
-            © {new Date().getFullYear()} Simply Diego's. Albuquerque's Premium Pet Food Store.
+            © 2026 Simply Diego's. All rights reserved.
           </div>
 
         </div>

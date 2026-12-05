@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 
 const GOOGLE_BUSINESS_URL =
@@ -111,7 +112,7 @@ const contactInfo = [
   {
     icon: MapPinIcon,
     title: "Address",
-    text: "3301 Menaul Blvd Suite 10 Albuquerque",
+    text: "3301 Menaul Blvd NE Suite 10 Albuquerque NM 87107",
     color: "from-primary to-warm-orange",
   },
   {
@@ -124,6 +125,7 @@ const contactInfo = [
     icon: MailIcon,
     title: "Email",
     text: "info@simplydiegos.com",
+    href: "mailto:info@simplydiegos.com",
     color: "from-accent-green to-[#6BA033]",
   },
   {
@@ -136,6 +138,25 @@ const contactInfo = [
 ];
 
 export default function ContactPage() {
+  const [formStatus, setFormStatus] = useState<string | null>(null);
+
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "");
+    const email = String(formData.get("email") || "");
+    const topic = String(formData.get("topic") || "General Inquiry");
+    const message = String(formData.get("message") || "");
+    const subject = encodeURIComponent(`${topic} from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`);
+
+    setFormStatus("Your email app should open with your message. Please send the prepared email to complete your request.");
+    window.location.href = `mailto:info@simplydiegos.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <div className="flex flex-col w-full">
       {/* Header */}
@@ -240,9 +261,15 @@ export default function ContactPage() {
                             {item.title}
                           </h4>
                         )}
-                        <p className="text-secondary/60 leading-relaxed whitespace-pre-line">
-                          {item.text}
-                        </p>
+                        {item.href ? (
+                          <a href={item.href} className="text-secondary/60 leading-relaxed whitespace-pre-line hover:text-primary">
+                            {item.text}
+                          </a>
+                        ) : (
+                          <p className="text-secondary/60 leading-relaxed whitespace-pre-line">
+                            {item.text}
+                          </p>
+                        )}
                       </div>
                     </motion.div>
                   ))}
@@ -254,7 +281,7 @@ export default function ContactPage() {
                 <div className="absolute -inset-2 bg-gradient-to-br from-primary/15 to-secondary/10 rounded-3xl rotate-1" />
                 <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3261.2723382717757!2d-106.5645396!3d35.1747833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87227494f4c8034d%3A0x6b7b7b7b7b7b7b7b!2s7321%20San%20Antonio%20Dr%20NE%2C%20Albuquerque%2C%20NM%2087109!5e0!3m2!1sen!2sus!4v1715090000000!5m2!1sen!2sus"
+                    src="https://www.google.com/maps?q=3301%20Menaul%20Blvd%20NE%20Suite%2010%20Albuquerque%20NM%2087107&output=embed"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -284,7 +311,7 @@ export default function ContactPage() {
                 </h2>
                 <form
                   className="space-y-8 relative z-10"
-                  onSubmit={(e) => e.preventDefault()}
+                  onSubmit={handleContactSubmit}
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div className="space-y-3">
@@ -293,6 +320,8 @@ export default function ContactPage() {
                       </label>
                       <input
                         type="text"
+                        name="name"
+                        required
                         className="w-full h-14 px-6 rounded-xl border-2 border-primary/15 bg-[var(--warm-cream)]/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-all shadow-sm"
                         placeholder="Your Name"
                       />
@@ -303,6 +332,8 @@ export default function ContactPage() {
                       </label>
                       <input
                         type="email"
+                        name="email"
+                        required
                         className="w-full h-14 px-6 rounded-xl border-2 border-primary/15 bg-[var(--warm-cream)]/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-all shadow-sm"
                         placeholder="email@example.com"
                       />
@@ -312,7 +343,7 @@ export default function ContactPage() {
                     <label className="text-sm font-black text-secondary uppercase tracking-widest">
                       What are you looking for?
                     </label>
-                    <select className="w-full h-14 px-6 rounded-xl border-2 border-primary/15 bg-[var(--warm-cream)]/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-all shadow-sm appearance-none cursor-pointer">
+                    <select name="topic" className="w-full h-14 px-6 rounded-xl border-2 border-primary/15 bg-[var(--warm-cream)]/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-all shadow-sm appearance-none cursor-pointer">
                       <option>General Inquiry</option>
                       <option>DIY Wash Booking</option>
                       <option>Nutritional Counseling</option>
@@ -324,6 +355,8 @@ export default function ContactPage() {
                       Message
                     </label>
                     <textarea
+                      name="message"
+                      required
                       className="w-full h-40 p-6 rounded-xl border-2 border-primary/15 bg-[var(--warm-cream)]/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-all resize-none shadow-sm"
                       placeholder="Tell us how we can help your pet..."
                     ></textarea>
@@ -332,6 +365,11 @@ export default function ContactPage() {
                     <SendIcon />
                     <span>Send Message</span>
                   </Button>
+                  {formStatus && (
+                    <p role="status" aria-live="polite" className="text-sm font-semibold text-secondary">
+                      {formStatus}
+                    </p>
+                  )}
                 </form>
               </div>
             </motion.div>

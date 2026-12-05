@@ -18,7 +18,7 @@ export default function AdminServiceBannerPage() {
     title: "Our Professional",
     highlightedWord: "Services",
     badge: "🐾 Simply Diego's",
-    description: "Discover our premium grooming, DIY washing stations, nutritional counseling, and high-quality natural supplies tailored to keep your pet happy and thriving."
+    description: "Discover our DIY washing stations, nutritional counseling, and high-quality natural supplies tailored to keep your pet happy and thriving."
   });
 
   const [loading, setLoading] = useState(true);
