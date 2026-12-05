@@ -33,7 +33,7 @@ export default function ServicesPage() {
     title: "Our Professional",
     highlightedWord: "Services",
     badge: "🐾 Simply Diego's",
-    description: "Discover our premium grooming, DIY washing stations, nutritional counseling, and high-quality natural supplies tailored to keep your pet happy and thriving."
+    description: "Discover our DIY washing stations, nutritional counseling, and high-quality natural supplies tailored to keep your pet happy and thriving."
   });
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function ServicesPage() {
         if (records.length > 0) {
           setServices(
             records
-              .filter((service: any) => service.status !== "draft")
+              .filter((service: any) => service.status !== "draft" && (service.title || service.name || "").toLowerCase() !== "premium grooming")
               .map((service: any, index: number) => ({
                 id: service.id || String(index),
                 slug: service.slug || service.id || String(index),
@@ -189,7 +189,7 @@ export default function ServicesPage() {
                     {(service.slug === "local-delivery" || service.name.toLowerCase() === "local delivery") && (
                       <div className="space-y-2 text-base text-secondary/80 leading-relaxed">
                         <p>Free over $49</p>
-                        <p>Same day delivery available, please place your order by 1030am.*</p>
+                        <p>Same day delivery available, please place your order by 10:30 AM.*</p>
                         <p>* Some restrictions apply.</p>
                         <p>We deliver to Far West Side, Corrales and Rio Rancho every Tuesday and Friday!</p>
                       </div>
